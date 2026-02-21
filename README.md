@@ -79,17 +79,25 @@ The frontend starts on `http://localhost:5173`.
 
 ## Deployment
 
-### Backend on Render
+### Backend on Railway
 
-1. Create a new Web Service on [Render](https://render.com)
-2. Connect your repository, set root directory to `backend`
-3. Build command: `./mvnw package -DskipTests`
-4. Start command: `java -jar target/taxdoc-portal-1.0.0.jar`
-5. Add environment variables: `COUCHBASE_CONNECTION_STRING`, `COUCHBASE_USERNAME`, `COUCHBASE_PASSWORD`
+1. Go to [Railway](https://railway.app) and create a new project
+2. Select "Deploy from GitHub repo" and choose `mijimathews/taxApp`
+3. Railway will detect the `backend/Dockerfile` — set the root directory to `/` (the `railway.toml` references `backend/Dockerfile`)
+4. Add these environment variables in the Railway service settings:
+   - `COUCHBASE_CONNECTION_STRING` — your Capella connection string
+   - `COUCHBASE_USERNAME` — your Capella username
+   - `COUCHBASE_PASSWORD` — your Capella password
+5. Railway will auto-deploy and provide a public URL (e.g., `https://taxapp-production.up.railway.app`)
 
-### Frontend on Vercel
+### Frontend on Render
 
-1. Import project on [Vercel](https://vercel.com)
-2. Set root directory to `frontend`
-3. Framework preset: Vite
-4. Add environment variable: `VITE_API_URL` pointing to your Render backend URL
+1. Go to [Render](https://render.com) and click "New" → "Static Site"
+2. Connect your GitHub repo `mijimathews/taxApp`
+3. Set **Root Directory** to `frontend`
+4. **Build Command:** `npm install && npm run build`
+5. **Publish Directory:** `dist`
+6. Add environment variable: `VITE_API_URL` = your Railway backend URL (e.g., `https://taxapp-production.up.railway.app`)
+7. Under "Redirects/Rewrites", add a rewrite rule: source `/*` → destination `/index.html` (for SPA routing)
+
+> **Note:** The repo includes a `render.yaml` for Blueprint deploys if you prefer that approach.
